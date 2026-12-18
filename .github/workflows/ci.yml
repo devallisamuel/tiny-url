@@ -1,0 +1,21 @@
+name: go deployment
+on: 
+  pull_request:
+    branches: main
+jobs:
+  runs-on: ubuntu-latest
+  test:
+    steps:
+      - name: Checkout the branch
+        uses: actions/checkout@v4
+      - name: Get go installed
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+      - name: Format the code
+        run: gofmt -d .
+      - name: Build project
+        run: go build .
+      - name: test project
+        run: go test .
+
