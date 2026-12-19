@@ -3,8 +3,8 @@ on:
   pull_request:
     branches: main
 jobs:
-  runs-on: ubuntu-latest
   test:
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout the branch
         uses: actions/checkout@v4
@@ -15,7 +15,7 @@ jobs:
       - name: Format the code
         run: gofmt -d .
       - name: Build project
-        run: go build .
+        run: go build ./...
       - name: test project
-        run: go test .
+        run: go test ./...
 

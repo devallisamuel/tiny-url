@@ -1,0 +1,46 @@
+# Git & Version Control
+.git/
+.gitignore
+.github/
+
+# Docker files (prevents rebuilding when only compose/dockerfiles change)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Go Binaries & Build Outputs
+bin/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+
+# Local Dependencies (uncomment if you don't use vendoring in Docker)
+vendor/
+
+# Environment & Secrets (CRITICAL: never bake secrets into an image)
+.env
+.env.*
+*.pem
+*.key
+
+# IDE, OS & Temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+tmp/
+*.log
+
+# Documentation & Tests (optional: keeps context lean)
+README.md
+LICENSE
+docs/
+*_test.go
